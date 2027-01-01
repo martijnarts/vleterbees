@@ -1,4 +1,19 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["local>otterbuild/renovate-config"]
+  "extends": ["local>otterbuild/renovate-config"],
+  "assignees": [],
+  "reviewers": [],
+  "packageRules": [
+    {
+      "description": "Mend adds a rule before this config that holds every update for approval on the Dependency Dashboard. Later rules win, so this one lets Renovate open the PRs itself.",
+      "matchPackageNames": ["*"],
+      "dependencyDashboardApproval": false
+    },
+    {
+      "description": "The Leptos crates share one version, and each Leptos release needs a matching axum and wasm-bindgen, so update them together.",
+      "matchManagers": ["cargo"],
+      "matchPackageNames": ["/^leptos/", "axum", "wasm-bindgen"],
+      "groupName": "leptos"
+    }
+  ]
 }
