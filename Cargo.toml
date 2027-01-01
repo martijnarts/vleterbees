@@ -1,7 +1,6 @@
 [workspace]
 members = [
     "crates/app",
-    "crates/vleterbees",
     "crates/server",
     "crates/ui",
     "crates/web",
