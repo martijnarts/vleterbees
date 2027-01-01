@@ -20,12 +20,14 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
+        with:
+          submodules: true
 
       - name: Cache build artifacts
         uses: swatinem/rust-cache@v2.7.3
 
       - name: Install cargo-leptos
-        run: cargo install cargo-leptos
+        run: cargo install cargo-leptos --version 0.2.17 --locked
 
       - name: Set up Node
         uses: actions/setup-node@v4
@@ -45,6 +47,8 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
+        with:
+          submodules: true
 
       - name: Cache build artifacts
         uses: swatinem/rust-cache@v2.7.3
@@ -62,6 +66,8 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
+        with:
+          submodules: true
 
       - name: Cache build artifacts
         uses: swatinem/rust-cache@v2.7.3
@@ -76,12 +82,14 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
+        with:
+          submodules: true
 
       - name: Cache build artifacts
         uses: swatinem/rust-cache@v2.7.3
 
       - name: Install leptosfmt
-        run: cargo install leptosfmt
+        run: cargo install leptosfmt --version 0.1.18 --locked
 
       - name: Run Rustfmt
         run: cargo fmt --all -- --check
@@ -102,6 +110,8 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
+        with:
+          submodules: true
 
       - name: Cache build artifacts
         uses: swatinem/rust-cache@v2.7.3
